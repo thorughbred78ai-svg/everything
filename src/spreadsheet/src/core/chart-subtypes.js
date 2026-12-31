@@ -183,7 +183,7 @@ export function subtypeFields(subtype) {
     stock: s.stock || null, surfaceView: s.surfaceView || null };
 }
 
-/** The default title: the series' name when one series is charted, else the placeholder "Chart title". A pie
+/** The default title: the series' name when one series is charted, else the placeholder chart title in the interface language. A pie
  * charts only its first series; a doughnut charts every series, a ring each. */
 export function defaultChartTitle(data, type) {
   const series = data?.series || [];
@@ -191,7 +191,7 @@ export function defaultChartTitle(data, type) {
     const name = series[0]?.name;
     if (name && !/^Series ?\d+$/.test(name)) return name;
   }
-  return 'Chart title';
+  return t('chartFormatPane.chartTitle');
 }
 
 /**

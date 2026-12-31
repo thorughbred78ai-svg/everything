@@ -67,6 +67,7 @@ const SOURCE = flattenCatalogs(sourceCatalogs());
 /** Each language's catalogs, as its own chunk: only the one chosen is downloaded. */
 const LOADERS = {
   'zh-Hans': () => import('./bundles/zh-Hans.js'),
+  'zh-TW': () => import('./bundles/zh-TW.js'),
 };
 
 let current = SOURCE_LANGUAGE;

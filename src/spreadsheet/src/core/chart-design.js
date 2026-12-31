@@ -105,10 +105,10 @@ export function chartElementPatch(chart, element, value, { seriesCount = 1 } = {
       // A bar chart's categories run down its left side: its vertical axis title is the category one.
       if (value.axis === 'secondary' && !secondaryAxis(chart)) return null;
       const key = value.axis === 'secondary' ? 'y2Title' : (value.axis === 'horizontal') !== horizontal ? 'xTitle' : 'yTitle';
-      return done({ [key]: value.on ? chart[key] || 'Axis Title' : '', [`${key}Ref`]: undefined });
+      return done({ [key]: value.on ? chart[key] || t('chartFormatPane.axisTitle') : '', [`${key}Ref`]: undefined });
     }
     case 'chartTitle':
-      return value === 'none' ? done({ title: '', titleRef: undefined }) : done({ title: chart.title || 'Chart title' });
+      return value === 'none' ? done({ title: '', titleRef: undefined }) : done({ title: chart.title || t('chartFormatPane.chartTitle') });
     case 'dataLabels': {
       // As in Excel, a surface takes no data labels.
       if (chart.type === 'surface') return null;

@@ -28,7 +28,7 @@ it('writes the currency label where the regional format puts it', () => {
 });
 
 it('writes the label the regional format shows where it names the currency alone, else the portable one', () => {
-  const labels = { USD: '$', EUR: '€', GBP: '£', JPY: '¥', INR: '₹', CNY: 'CN¥', CAD: 'CA$', AUD: 'A$', CHF: 'CHF', BRL: 'R$', MXN: 'MX$', KRW: '₩', SEK: 'SEK', NOK: 'NOK', PLN: 'PLN', TRY: 'TRY', DKK: 'DKK', CZK: 'CZK', RUB: 'RUB' };
+  const labels = { USD: '$', EUR: '€', GBP: '£', JPY: '¥', INR: '₹', CNY: 'CN¥', TWD: 'NT$', CAD: 'CA$', AUD: 'A$', CHF: 'CHF', BRL: 'R$', MXN: 'MX$', KRW: '₩', SEK: 'SEK', NOK: 'NOK', PLN: 'PLN', TRY: 'TRY', DKK: 'DKK', CZK: 'CZK', RUB: 'RUB' };
   for (const [locale] of LOCALES) {
     setLocale(locale);
     for (const [cur] of CURRENCIES) {

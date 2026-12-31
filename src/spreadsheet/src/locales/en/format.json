@@ -17,6 +17,7 @@
   "currency.rub": "Russian ruble",
   "currency.sek": "Swedish krona",
   "currency.try": "Turkish lira",
+  "currency.twd": "New Taiwan dollar",
   "currency.usd": "US dollar",
   "errorHelp.blocked": "Content from other files or the web is not loaded in this spreadsheet until you allow it in the notice above the sheet.",
   "errorHelp.busy": "Waiting for an answer (AI or another slow source); the cell fills in when it arrives.",
@@ -66,5 +67,6 @@
   "locale.ruRU": "Русский",
   "locale.svSE": "Svenska",
   "locale.trTR": "Türkçe",
-  "locale.zhCN": "中文"
+  "locale.zhCN": "中文",
+  "locale.zhTW": "中文（台灣）"
 }

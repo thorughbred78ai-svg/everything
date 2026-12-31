@@ -186,13 +186,13 @@ export function fontKeyFor(family, { literal = false } = {}) {
 /** The currencies on offer: [code, name in the interface language, symbol]. */
 export const CURRENCIES = labelled([
   ['USD', '', '$'], ['EUR', '', '€'], ['GBP', '', '£'], ['JPY', '', '¥'],
-  ['INR', '', '₹'], ['CNY', '', '¥'], ['CAD', '', '$'], ['AUD', '', '$'],
+  ['INR', '', '₹'], ['CNY', '', '¥'], ['TWD', '', 'NT$'], ['CAD', '', '$'], ['AUD', '', '$'],
   ['CHF', '', 'CHF'], ['BRL', '', 'R$'], ['MXN', '', '$'], ['KRW', '', '₩'],
   ['SEK', '', 'kr'], ['NOK', '', 'kr'], ['PLN', '', 'zł'], ['TRY', '', '₺'],
   ['DKK', '', 'kr'], ['CZK', '', 'Kč'], ['RUB', '', '₽'],
 ], 1, [
   'format.currency.usd', 'format.currency.eur', 'format.currency.gbp', 'format.currency.jpy',
-  'format.currency.inr', 'format.currency.cny', 'format.currency.cad', 'format.currency.aud',
+  'format.currency.inr', 'format.currency.cny', 'format.currency.twd', 'format.currency.cad', 'format.currency.aud',
   'format.currency.chf', 'format.currency.brl', 'format.currency.mxn', 'format.currency.krw',
   'format.currency.sek', 'format.currency.nok', 'format.currency.pln', 'format.currency.try',
   'format.currency.dkk', 'format.currency.czk', 'format.currency.rub',
@@ -204,12 +204,12 @@ export const CURRENCIES = labelled([
  * code alone, whatever language the interface is in.
  */
 const LOCALE_CODES = ['en-US', 'en-GB', 'en-IN', 'en-AU', 'de-DE', 'fr-FR', 'es-ES', 'it-IT', 'nl-NL', 'pt-BR',
-  'pt-PT', 'sv-SE', 'da-DK', 'nb-NO', 'fi-FI', 'pl-PL', 'cs-CZ', 'tr-TR', 'ru-RU', 'ja-JP', 'zh-CN', 'ko-KR'];
+  'pt-PT', 'sv-SE', 'da-DK', 'nb-NO', 'fi-FI', 'pl-PL', 'cs-CZ', 'tr-TR', 'ru-RU', 'ja-JP', 'zh-CN', 'zh-TW', 'ko-KR'];
 export const LOCALES = labelled(LOCALE_CODES.map((code) => [code]), 1, [
   'format.locale.enUS', 'format.locale.enGB', 'format.locale.enIN', 'format.locale.enAU', 'format.locale.deDE', 'format.locale.frFR',
   'format.locale.esES', 'format.locale.itIT', 'format.locale.nlNL', 'format.locale.ptBR', 'format.locale.ptPT', 'format.locale.svSE',
   'format.locale.daDK', 'format.locale.nbNO', 'format.locale.fiFI', 'format.locale.plPL', 'format.locale.csCZ', 'format.locale.trTR',
-  'format.locale.ruRU', 'format.locale.jaJP', 'format.locale.zhCN', 'format.locale.koKR',
+  'format.locale.ruRU', 'format.locale.jaJP', 'format.locale.zhCN', 'format.locale.zhTW', 'format.locale.koKR',
 ]);
 
 let locale = 'en-US';
@@ -220,7 +220,7 @@ export function getLocale() { return locale; }
 const LOCALE_CURRENCIES = {
   'en-US': 'USD', 'en-GB': 'GBP', 'en-IN': 'INR', 'en-AU': 'AUD', 'de-DE': 'EUR', 'fr-FR': 'EUR', 'es-ES': 'EUR', 'it-IT': 'EUR', 'nl-NL': 'EUR',
   'pt-BR': 'BRL', 'pt-PT': 'EUR', 'sv-SE': 'SEK', 'da-DK': 'DKK', 'nb-NO': 'NOK', 'fi-FI': 'EUR', 'pl-PL': 'PLN', 'cs-CZ': 'CZK', 'tr-TR': 'TRY',
-  'ru-RU': 'RUB', 'ja-JP': 'JPY', 'zh-CN': 'CNY', 'ko-KR': 'KRW',
+  'ru-RU': 'RUB', 'ja-JP': 'JPY', 'zh-CN': 'CNY', 'zh-TW': 'TWD', 'ko-KR': 'KRW',
 };
 export function localeCurrency(loc = locale) { return LOCALE_CURRENCIES[loc] || 'USD'; }
 
@@ -670,7 +670,7 @@ export function parseDate(text, now = new Date(), loc = locale) {
   m = (info.decimal === ',' ? DOTTED_DATE_RE : SLASH_DATE_RE).exec(dotted);
   if (m) {
     let y, mo, d;
-    // Year-first locales (ja-JP, zh-CN, ko-KR) read 24/1/1 as 2024-01-01 when that is a date; otherwise the usual order below applies.
+    // Year-first locales (ja-JP, zh-CN, zh-TW, ko-KR) read 24/1/1 as 2024-01-01 when that is a date; otherwise the usual order below applies.
     if (info.yearFirst && m[1].length <= 2 && m[3] != null && m[3].length <= 2) {
       const hit = typedDate(fullYear(m[1], now), Number(m[2]), Number(m[3]));
       if (hit) return hit;

@@ -190,3 +190,9 @@
 :root:lang(zh-Hans) :is(.grid-viewport, .frz-layer, .grid > .grid-editor, .sheet-paper) {
   --font: system-ui, -apple-system, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei UI", "Microsoft YaHei", "Noto Sans CJK SC", "Noto Sans SC", "Source Han Sans SC", "Segoe UI", Roboto, sans-serif;
 }
+
+/* Traditional Chinese (Taiwan) interface fonts. */
+:root:lang(zh-TW),
+:root:lang(zh-TW) :is(.grid-viewport, .frz-layer, .grid > .grid-editor, .sheet-paper) {
+  --font: system-ui, -apple-system, "PingFang TC", "Microsoft JhengHei UI", "Microsoft JhengHei", "Noto Sans CJK TC", "Noto Sans TC", "Source Han Sans TC", "Segoe UI", Roboto, sans-serif;
+}

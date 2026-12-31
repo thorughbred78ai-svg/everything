@@ -23,10 +23,12 @@ describe('choosing the language', () => {
     expect(negotiateLanguage(['en-GB'])).toBe('en');
   });
 
-  test('Traditional Chinese is not served Simplified: the next language is taken', () => {
-    expect(negotiateLanguage(['zh-TW', 'en-US'])).toBe('en');
-    expect(negotiateLanguage(['zh-HK'])).toBe('en');
-    expect(negotiateLanguage(['zh-Hant', 'zh-CN'])).toBe('zh-Hans');
+  test('Traditional Chinese is served zh-TW, never Simplified Chinese', () => {
+    expect(negotiateLanguage(['zh-TW'])).toBe('zh-TW');
+    expect(negotiateLanguage(['zh-Hant'])).toBe('zh-TW');
+    expect(negotiateLanguage(['zh-HK'])).toBe('zh-TW');
+    expect(negotiateLanguage(['zh-TW', 'en-US'])).toBe('zh-TW');
+    expect(negotiateLanguage(['zh-Hant', 'zh-CN'])).toBe('zh-TW');
   });
 
   test('a language the app does not ship falls through to the next, then to English', () => {

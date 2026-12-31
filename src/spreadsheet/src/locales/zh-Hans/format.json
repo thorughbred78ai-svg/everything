@@ -17,6 +17,7 @@
   "currency.rub": "俄罗斯卢布",
   "currency.sek": "瑞典克朗",
   "currency.try": "土耳其里拉",
+  "currency.twd": "新台币",
   "currency.usd": "美元",
   "errorHelp.blocked": "来自其他文件或网络的内容不会加载到此电子表格中，除非你在工作表上方的通知中允许。",
   "errorHelp.busy": "正在等待结果（AI 或其他较慢的来源）；结果返回后单元格会自动填入。",
@@ -66,5 +67,6 @@
   "locale.ruRU": "俄语（俄罗斯）",
   "locale.svSE": "瑞典语（瑞典）",
   "locale.trTR": "土耳其语（土耳其）",
-  "locale.zhCN": "中文（中国）"
+  "locale.zhCN": "中文（中国）",
+  "locale.zhTW": "中文（台湾）"
 }

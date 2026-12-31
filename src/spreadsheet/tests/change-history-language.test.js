@@ -6,7 +6,7 @@ import { useLanguage } from '../src/i18n/index.js';
 
 afterEach(() => useLanguage('en'));
 
-for (const lang of ['en', 'zh-Hans']) {
+for (const lang of ['en', 'zh-Hans', 'zh-TW']) {
   it(`records a sheet step for the book, and leaves out collapsing, in ${lang}`, async () => {
     await useLanguage(lang);
     const wb = new Workbook();

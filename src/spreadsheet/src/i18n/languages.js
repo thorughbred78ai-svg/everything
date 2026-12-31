@@ -17,6 +17,7 @@ export const SOURCE_LANGUAGE = 'en';
 export const LANGUAGES = Object.freeze([
   Object.freeze({ id: 'en', name: 'English', dir: 'ltr' }),
   Object.freeze({ id: 'zh-Hans', name: '简体中文', dir: 'ltr' }),
+  Object.freeze({ id: 'zh-TW', name: '繁體中文（台灣）', dir: 'ltr' }),
 ]);
 
 /**
